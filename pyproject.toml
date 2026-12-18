@@ -1,0 +1,24 @@
+[project]
+name = "auroranoel"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Santeri Saarinen", email = "shs.is.acrux@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "glcontext==3.0.0",
+    "moderngl==5.12.0",
+    "numpy==2.3.5",
+    "pillow==12.1.1",
+    "pygame-ce==2.5.8",
+    "pyglm==2.8.5",
+]
+
+[project.scripts]
+auroranoel = "auroranoel:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"

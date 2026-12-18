@@ -1,0 +1,28 @@
+AURORA NOEL 0.4   •   Joulu 2026
+
+Pura ZIP-tiedosto ja avaa HyvaaJoulua.exe.
+Kortti soi ja pyörii, kunnes suljet sen.
+
+M          Musiikki päälle tai pois
+F11        Ikkuna tai koko näyttö
+Välilyönti Tauko kuvassa
+L          Keveämpi kuva hitaalle koneelle
+Esc        Palaa kierrolle tai sulje automaattitilassa
+
+Windows 10 tai 11, x64, OpenGL 3.3 ja ajantasainen näytönohjaimen ajuri.
+Ensimmäinen käynnistys ja kuvanlaadun vaihto voivat kestää hetken.
+Ohjelma toimii ilman verkkoyhteyttä.
+
+Hyvää joulua!
+Santeri
+
+VAPAA KAMERA
+C          Ota kamera hallintaan tai palaa automaattikierrolle
+W ja S     Liiku eteen tai taakse
+A ja D     Liiku sivuttain
+Hiiri      Katsele ympärillesi
+Q ja E     Laske tai nosta kameraa
+Vasen Shift / Ctrl   Liiku nopeammin / hitaammin
+F3         Näytä tai piilota suorituskykytiedot
+
+Jos vaihdat toiseen ikkunaan, napsauta korttia palattuasi.
