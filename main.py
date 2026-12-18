@@ -4,7 +4,6 @@ from pathlib import Path
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame as pg
 import moderngl as gl
-from pyglm import glm
 from PIL import Image
 import numpy as np
 import geometry as geo
@@ -13,6 +12,25 @@ from camera import automatic,Camera
 
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parent))
 ASSETS=ROOT/'assets'
+
+def camera_matrix(position, direction, aspect):
+    """Right-handed OpenGL projection, column-major float32 uniform."""
+    eye = np.asarray(position, dtype=np.float64)
+    forward = np.asarray(direction, dtype=np.float64)
+    forward = forward / np.linalg.norm(forward)
+    side = np.cross(forward, (0., 1., 0.))
+    side /= np.linalg.norm(side)
+    view = np.eye(4)
+    view[:3, :3] = (side, np.cross(side, forward), -forward)
+    view[:3, 3] = -view[:3, :3] @ eye
+    near, far = .085, 100.
+    scale = 1. / math.tan(math.radians(21.))
+    projection = np.array([
+        [scale/aspect, 0., 0., 0.],
+        [0., scale, 0., 0.],
+        [0., 0., (far+near)/(near-far), 2.*far*near/(near-far)],
+        [0., 0., -1., 0.]])
+    return (projection @ view).astype('f4').tobytes(order='F')
 
 class Noel:
     def __init__(self,ctx,size,low=False):
@@ -119,14 +137,14 @@ class Noel:
         w,h=self.size
         pose=pose or automatic(t,w/h,angle)
         position,direction=pose.vectors()
-        eye=glm.vec3(*position)
-        vp=glm.perspective(glm.radians(42.),w/h,.085,100.)*glm.lookAt(eye,eye+glm.vec3(*direction),glm.vec3(0,1,0))
+        eye=position
+        vp=camera_matrix(position,direction,w/h)
         close=pose.close
         self.status.use(9)
         self.finish.program['title'].value=pose.title
         self.finish.program['stats'].value=int(self.stats)
         for p in self.progs:
-            if 'vp' in p:p['vp'].write(vp.to_bytes())
+            if 'vp' in p:p['vp'].write(vp)
             if 'eye' in p:p['eye'].value=tuple(eye)
             if 'zoom' in p:p['zoom'].value=close
             if 't' in p:p['t'].value=t
