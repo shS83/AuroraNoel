@@ -1,4 +1,4 @@
-# Aurora Noel 0.4
+# Aurora Noel 0.5
 
 Reaaliaikainen talvinen joulukortti. Python 3.12 x64 ja OpenGL 3.3 Core.
 Kuvassa on 90 sekunnin kamerakierros. Lumi, revontulet, valot ja soitto jatkuvat kierrosrajan yli.
@@ -26,8 +26,7 @@ Windowsin omaa ajotestiä ei ole tehty. Ohjelmaa ei ole digitaalisesti allekirjo
 
 - artwork.py piirtää neulaset, kyltin ja kirjaimet. Vaihda halutessasi allekirjoitus,
   aja python artwork.py ja paketoi uudelleen. Playfair Display, SIL OFL, tekijät assets/OFL.txt.
-- music.py luo 64 sekunnin Lumikide-kappaleen. Generointi vaatii FFmpegin, toisto ei.
-  Voit korvata assets/Noel.ogg-tiedoston omalla Renoise-viennilläsi (Ogg Vorbis).
+- Musiikki on assets/carol.mp3. Käytä jakelussa vain musiikkia, jonka saat jakaa ohjelman ja videon mukana.
 - geometry.py sisältää kuusen, koristeet ja heijastusten staattisen ympäristökartan.
   Varjostimet ovat shaders.py-tiedostossa. Lasin taittuminen arvioidaan ruudulle jo piirretystä
   taustasta. Pallot eivät peilaa toisiaan reaaliaikaisesti. Taustalla käytetään teksturoituja oksia, joulukuusessa kolmiulotteisia versoja. Latvatähti ja kyltti kääntyvät katselijaa kohti.
@@ -78,3 +77,23 @@ sisäisen resoluution, laatutason, neulasmäärän, etäisyyden rungosta ja kork
 Kameran asetukset ovat camera.py-tiedostossa. Ulkoraja on 13,5 m ja korkeus
 0,38–7,3 m. Sisäraja seuraa kuusen kartiota likimääräisesti. Se ei sisällä
 yksittäisten oksien törmäystestiä. Testit voi ajaa komennolla python test_camera.py.
+
+## 0.4.1 – Windows
+
+Kameramatriisit lasketaan NumPylla. PyGLM-riippuvuus on poistettu.
+Aiemman 0.4-version päivitykseen riittävät main.py, requirements.txt ja build-windows.bat.
+Käynnistä build-windows.bat uudelleen, jos rakennat Windows-ohjelman itse.
+
+## 0.5 – Carol ja videotallennus
+
+Windows-kortti toistaa assets/carol.mp3:n silmukassa. Videolla se soi kerran.
+Käynnistä ALPHATAURIlla projektin juuressa aktiivisesta virtuaaliympäristöstä
+bash render4k.sh. Skripti estää lepotilan. Tarvitset FFmpegin ja ffproben.
+Pythonin render4k.py toimii suoraan myös ilman systemdiä.
+Näyttökortti piirtää kohtauksen OpenGL:llä, FFmpeg pakkaa H.264-videon NVIDIA NVENCillä.
+Jos enkooderi ei ole käytettävissä, siirrä mahdollinen .partial.mp4 pois ja
+käytä komentoa bash render4k.sh --cpu. Tämä vaihtaa videon pakkaajaksi libx264:n.
+Testaa lyhyesti komennolla bash render4k.sh --frames 120.
+Lisävalinta --hd tuottaa pienemmän 1080p60-videon.
+Valmis tiedosto Aurora-Noel-4K60.mp4 siirretään palvelimelle vasta, kun
+skripti on vahvistanut kuvamäärän, koon ja ääniraidan keston.

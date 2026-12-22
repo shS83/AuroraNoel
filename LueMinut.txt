@@ -1,4 +1,4 @@
-AURORA NOEL 0.4   •   Joulu 2026
+AURORA NOEL 0.5   •   Joulu 2026
 
 Pura ZIP-tiedosto ja avaa HyvaaJoulua.exe.
 Kortti soi ja pyörii, kunnes suljet sen.

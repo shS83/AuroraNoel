@@ -58,7 +58,7 @@ class Camera:
         if self.manual:
             p = self.pose
             self.pose = p._replace(yaw=p.yaw-dx*SENSITIVITY,
-                                   pitch=clamp(p.pitch+dy*SENSITIVITY, -1.49, 1.49))
+                                   pitch=clamp(p.pitch-dy*SENSITIVITY, -1.49, 1.49))
 
     def advance(self, t, dt, forward=0, right=0, lift=0, speed=2.6):
         if self.manual:
